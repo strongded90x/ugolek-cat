@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "_comment": "pivot / grab: normalized [x, y] in the sprite (0..1 from left/top). pivot = point on the floor between the paws (anchor, also the centre of scale/rotation); grab = where the finger holds the cat (drag_hang). scale: height relative to baseHeightDp. aspect: width/height used only for the placeholder while the PNG is missing. facesRight: which way the cat looks in the picture.",
+  "baseHeightDp": 120,
+  "sprites": {
+    "sit_front": {
+      "file": "cat/sit_front.png",
+      "pivot": [
+        0.36,
+        0.9
+      ],
+      "grab": [
+        0.47,
+        0.29
+      ],
+      "scale": 1.0,
+      "aspect": 0.663,
+      "facesRight": true
+    },
+    "sit_side": {
+      "file": "cat/sit_side.png",
+      "pivot": [
+        0.45,
+        0.97
+      ],
+      "grab": [
+        0.55,
+        0.1
+      ],
+      "scale": 1.0,
+      "aspect": 0.9,
+      "facesRight": true,
+      "optional": true
+    },
+    "walk_side": {
+      "file": "cat/walk_side.png",
+      "pivot": [
+        0.5,
+        0.96
+      ],
+      "grab": [
+        0.7,
+        0.15
+      ],
+      "scale": 0.85,
+      "aspect": 1.5,
+      "facesRight": true
+    },
+    "walk_front": {
+      "file": "cat/walk_front.png",
+      "pivot": [
+        0.5,
+        0.97
+      ],
+      "grab": [
+        0.5,
+        0.12
+      ],
+      "scale": 0.95,
+      "aspect": 0.7,
+      "facesRight": true,
+      "optional": true
+    },
+    "sleep_curl": {
+      "file": "cat/sleep_curl.png",
+      "pivot": [
+        0.5,
+        0.93
+      ],
+      "grab": [
+        0.5,
+        0.2
+      ],
+      "scale": 0.6,
+      "aspect": 1.45,
+      "facesRight": true
+    },
+    "stretch_up": {
+      "file": "cat/stretch_up.png",
+      "pivot": [
+        0.5,
+        0.97
+      ],
+      "grab": [
+        0.5,
+        0.1
+      ],
+      "scale": 1.05,
+      "aspect": 0.85,
+      "facesRight": true
+    },
+    "play_back": {
+      "file": "cat/play_back.png",
+      "pivot": [
+        0.5,
+        0.9
+      ],
+      "grab": [
+        0.5,
+        0.3
+      ],
+      "scale": 0.8,
+      "aspect": 1.2,
+      "facesRight": true
+    },
+    "hiss_arch": {
+      "file": "cat/hiss_arch.png",
+      "pivot": [
+        0.5,
+        0.97
+      ],
+      "grab": [
+        0.5,
+        0.15
+      ],
+      "scale": 0.95,
+      "aspect": 1.3,
+      "facesRight": true
+    },
+    "drag_hang": {
+      "file": "cat/drag_hang.png",
+      "pivot": [
+        0.5,
+        0.95
+      ],
+      "grab": [
+        0.5,
+        0.06
+      ],
+      "scale": 1.1,
+      "aspect": 0.6,
+      "facesRight": true
+    },
+    "in_box": {
+      "file": "cat/in_box.png",
+      "pivot": [
+        0.5,
+        0.97
+      ],
+      "grab": [
+        0.5,
+        0.3
+      ],
+      "scale": 0.9,
+      "aspect": 1.1,
+      "facesRight": true,
+      "optional": true
+    },
+    "tail_curve": {
+      "file": "cat/tail_curve.png",
+      "pivot": [
+        0.1,
+        0.92
+      ],
+      "grab": [
+        0.1,
+        0.92
+      ],
+      "scale": 0.45,
+      "aspect": 0.6,
+      "facesRight": true,
+      "optional": true
+    },
+    "walk_back": {
+      "file": "cat/walk_back.png",
+      "pivot": [
+        0.5,
+        0.97
+      ],
+      "grab": [
+        0.5,
+        0.12
+      ],
+      "scale": 0.95,
+      "aspect": 0.7,
+      "facesRight": true,
+      "optional": true
+    }
+  },
+  "tail": {
+    "sprite": "tail_curve",
+    "swingDeg": 9,
+    "period": 1.9,
+    "_comment": "where the separate tail is attached on each body sprite (normalized). Sprites not listed here get no extra tail layer.",
+    "anchors": {
+      "sit_front": [
+        0.3,
+        0.9
+      ],
+      "sit_side": [
+        0.12,
+        0.88
+      ]
+    }
+  },
+  "motion": {
+    "walkSpeedDp": 70,
+    "runSpeedDp": 220,
+    "accel": 4.0,
+    "flipDuration": 0.16,
+    "swapPop": 1.0,
+    "swapPopDuration": 0.16
+  },
+  "states": {
+    "IDLE_SIT": {
+      "sprites": [
+        "sit_front",
+        "sit_side"
+      ],
+      "duration": [
+        3,
+        8
+      ],
+      "breathAmp": 0.004,
+      "breathPeriod": 3.2,
+      "next": {
+        "WALK": 5,
+        "SLEEP": 1.5,
+        "STRETCH": 1,
+        "PROP_HIDE": 0.6,
+        "IDLE_SIT": 1
+      }
+    },
+    "WALK": {
+      "sprite": "walk_side",
+      "frontSprite": "walk_front",
+      "frontWhenVerticalRatio": 1.4,
+      "bobAmpDp": 2.5,
+      "stepPeriod": 0.42,
+      "swayDeg": 1.8,
+      "next": {
+        "IDLE_SIT": 4,
+        "SLEEP": 0.6,
+        "STRETCH": 0.4,
+        "WALK": 1.5
+      }
+    },
+    "SLEEP": {
+      "sprite": "sleep_curl",
+      "duration": [
+        12,
+        30
+      ],
+      "breathAmp": 0.004,
+      "breathPeriod": 4.5,
+      "next": {
+        "STRETCH": 3,
+        "IDLE_SIT": 1
+      }
+    },
+    "STRETCH": {
+      "sprite": "stretch_up",
+      "duration": [
+        1.4,
+        2.0
+      ],
+      "stretchX": 1.009,
+      "stretchY": 1.012,
+      "next": {
+        "WALK": 3,
+        "IDLE_SIT": 1
+      }
+    },
+    "PLAY_BACK": {
+      "sprite": "play_back",
+      "duration": [
+        1.8,
+        2.6
+      ],
+      "wiggleDeg": 2.8,
+      "wiggleHz": 2.2,
+      "hopDp": 1.5,
+      "next": {
+        "IDLE_SIT": 1
+      }
+    },
+    "DRAGGED": {
+      "sprite": "drag_hang",
+      "tiltPerSpeed": 0.035,
+      "maxTiltDeg": 35,
+      "tiltStiffness": 8,
+      "tiltDamping": 0.25,
+      "longPressMs": 420
+    },
+    "REACT_ANGRY": {
+      "sprite": "hiss_arch",
+      "duration": [
+        0.9,
+        1.3
+      ],
+      "shakeAmpDp": 3,
+      "shakeHz": 16,
+      "popScale": 1.07,
+      "next": {
+        "WALK": 2,
+        "IDLE_SIT": 1
+      }
+    },
+    "PROP_HIDE": {
+      "sprite": "in_box",
+      "duration": [
+        5,
+        10
+      ],
+      "peekAmpDp": 5,
+      "peekPeriod": 2.6,
+      "next": {
+        "IDLE_SIT": 2,
+        "WALK": 1
+      }
+    }
+  }
+}
